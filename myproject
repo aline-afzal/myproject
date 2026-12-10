@@ -1,0 +1,100 @@
+import java.util.Scanner;
+ class BankAccount{
+    private String accountNumber;
+    private String holderName;
+    private String balance;
+    
+    public BankAccount(String accountNumber, String holderName, double initialBalance) {
+        this.accountNumber = accountNumber;
+        this.holderName = holderName;
+        if (initialBalance >= 0) {
+            this.balance = initialBalance;
+        } else {
+            this.balance = 0;
+            System.out.println("Initial balance cannot be negative. Setting balance to $0.00.");
+
+        }
+    }
+
+    public void deposit(double amount){
+        if (amount > 0 ){
+            balance += amount;
+            System.out.println("Deposited $%.2f. current balance: $%.2f%n", amount, balance);
+        }
+        else{
+            System.out.println("Invalid amount. please enter a value greater then 0.");
+        }
+    }
+
+    public void withdraw(double amount){
+        if(amout <= 0) {
+            System.out.println("Invalid amount. please enter a value greater then 0.");
+        }
+        else if (amount > balance) {
+            System.out.println("Insufficient balance. Available balance: $%.2f%n", balance);
+        } else{
+            balance -= amount;
+            System.out.println("withdrew $%.2f. currrent balance: s%.2f%n", amount, balance);
+        }
+    }
+
+    public void checkBalance() {
+        System.out.println("Account (%s - -%s) Balance : $%.2f%n, accountNumber, holderName, balance");
+    }
+}
+
+public class main{
+    public static void main (String[]args){
+        Scanner Scanner = new Scanner(System.in);
+        BankAccount Account = new BankAccount("ACC1001","KING", 1000.00);
+        boolean running = true;
+        while (running){
+            System.out.println("/n=== ATM /Bank Menu ===");
+            System.out.println("1. check Balance");
+            System.out.println("2. Deposit Money");
+            System.out.println("3. Withdraw Money");
+            System.out.println("4. Exit");
+            System.out.print("choose an option (1-4): ");
+
+            if (! Scanner.hasNextInt()){
+                System.out.println("please enter a vlaid number (1-4).");
+                Scanner.next();
+                continue;                
+            }
+            int choice = Scanner.nextInt();
+            switch (choice){
+                case 1:
+                account.checkBalance();
+                case 2:
+                System.out.print("Enter deposit amount: ");
+                if(Scanner.hasNextDouble()){
+                    double depositAmount = Scanner.hasNextDouble();
+                    account.deposit(depositAmount);
+                }
+                else{
+                    System.out.println("Invalid Input. Please enter a numeric amount.");
+                    Scanner.next();
+                }
+                break;
+                case 3:
+                    System.out.print("Enter withdrawl amout: ");
+                    if (Scanner.hasNextDouble()){
+                        double withdrawAccount = Scanner.NextDouble();
+                        account.withdraw(withdrawAccount);
+                    }
+                    else{
+                        System.out.println("Invalid input. Please Enter a numeric amount.");
+                        Scanner.next();
+                    }
+                    brea;
+                    case 4: System.out.println("Thank you for using the ATM. Goodby!");
+                    running = falase;
+                    break;
+                    default:
+                        System.out.println("Invalid option. Please choose between 1 and 4.");
+            }
+        }
+        Scanner.close();
+        
+    }
+}
